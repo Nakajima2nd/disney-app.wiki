@@ -31,3 +31,28 @@
       * ショーが開始する何分前に到着するかを指定する
 
 ### サンプルリクエスト
+```
+{
+	"time-mode": "start",
+	"specified-time": "9:30",
+	"walk-speed": "slow",
+	"start-spot-id": "100",
+	"goal-spot-id": "30",
+	"spots": [
+		{
+			"spot-id": "8",
+			"desired-arrival-time": "11:00"
+		},
+		{
+			"spot-id": "13"
+		},
+		{
+			"spot-id": "0"
+		},
+		{
+			"spot-id": "60",
+			"stay-time": "300"
+		}
+	]
+}
+```
