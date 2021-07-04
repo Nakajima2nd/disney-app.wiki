@@ -19,7 +19,7 @@
   * listの各オブジェクトの仕様は下記の通り
     * **spot-id** : int
       * スポットID
-    * [**desired-arrived-time**] : "hh:mm" 形式の文字列
+    * [**desired-arrival-time**] : "hh:mm" 形式の文字列
       * 到着時刻指定
       * スポットがattraction, greeting, restaurant, place の場合に指定可能
     * [**stay-time**] : int(分)
