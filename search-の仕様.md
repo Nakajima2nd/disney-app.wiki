@@ -2,8 +2,8 @@
 任意パラメタは[]で囲んでいる。それ以外は必須パラメタ。
 
 
-* **time-mode** : "start" or "end"
-  * スタートの出発時刻を指定して探索するか、ゴールの到着時刻を指定して探索するかを選択
+* **wait-time-mode** : "real" or "mean"
+  * リアルタイム待ち時間を使用するか、平均待ち時間を使用するかを指定する
 * **specified-time** : "hh:mm" 形式の文字列
   * 指定時刻
 * **walk-speed** : "slow" or "normal" or "fast"
