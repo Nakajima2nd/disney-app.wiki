@@ -33,7 +33,7 @@
 ### サンプルリクエスト
 ```
 {
-	"time-mode": "start",
+	"wait-time-mode": "real",
 	"specified-time": "9:30",
 	"walk-speed": "slow",
 	"start-spot-id": "100",
