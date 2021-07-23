@@ -40,18 +40,18 @@
 	"goal-spot-id": "30",
 	"spots": [
 		{
-			"spot-id": "8",
+			"spot-id": 8,
 			"desired-arrival-time": "11:00"
 		},
 		{
-			"spot-id": "13"
+			"spot-id": 13
 		},
 		{
-			"spot-id": "0"
+			"spot-id": 0
 		},
 		{
-			"spot-id": "60",
-			"stay-time": "300"
+			"spot-id": 60,
+			"stay-time": 300
 		}
 	]
 }
