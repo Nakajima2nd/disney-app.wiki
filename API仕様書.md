@@ -66,7 +66,7 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 # /spot/list
 * スポットの情報を返却する
 * 動的な情報はGAS APIで取得するためやや動作が重い
-  * 連続してAPIが叩かれた場合一定期間内であればキャッシュが効くので動作が軽くなる）
+  * 連続してAPIが叩かれた場合一定期間内であればキャッシュが効くので動作が軽くなる
 
 ## INPUT
 GETでアクセスする。入力パラメタなし。
@@ -86,14 +86,14 @@ GETでアクセスする。入力パラメタなし。
 * `short-name` : string
   * スポットの短縮名称
   * 対象：すべてのスポット
-* `lat`
+* `lat` : string
   * スポットの緯度（世界測地系、度）
   * 対象：すべてのスポット
-* `lon`
+* `lon` : string
   * スポットの経度（世界測地系、度）
   * 対象：すべてのスポット
-* `play-time`
-  * イベントの所要時間
+* `play-time` : int
+  * イベントの所要時間[秒]
   * 対象：attraction, show, greeting
 * `url` : string
   * 対象スポットの公式URL
@@ -119,9 +119,14 @@ GETでアクセスする。入力パラメタなし。
 * `menu-type` : array-like
   * 該当のレストランで提供しているメニューの形式・種類
   * 対象：restaurant
-* `speed-thrill`
-* `enable`
-* `wait-time`
+* `speed-thrill` : string(`true` or `false`)
+  * 該当のアトラクションがスピードやスリル系かのフラグ
+  * 対象：attraction
+* `enable` : string(`true` or `false`)
+  * 該当のスポットが営業中かどうかのフラグ
+    * `false`の場合、該当スポットの営業が終日中止であることを表す
+  * 対象：attraction
+* `wait-time` : 
 * `mean-wait-time`
 * `sp-status`
 * `budget-day`
