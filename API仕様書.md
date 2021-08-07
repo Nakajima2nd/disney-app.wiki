@@ -1,4 +1,6 @@
 # /search
+経路探索を実行する。
+
 ## INPUT
 POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 
@@ -61,7 +63,35 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 * Todo:記載する
 
 # /spot/list
+スポットの情報を返却する。
+
 ## INPUT
 入力パラメタなし。GETでアクセスする。
 
 ## OUTPUT
+### 全体的な構成
+* 下記の6つのスポットタイプがkeyになっており、valueがそれぞれのスポット一覧のリストになっている
+  * attraction, restaurant, shop, place, show, greeting
+### 属性一覧
+* `spot-id` : int
+  * 
+* `name`
+* `short-name`
+* `lat`
+* `lon`
+* `play-time`
+* `url`
+* `menu-url`
+* `can-reserve`
+* `area`
+* `menu-type`
+* `speed-thrill`
+* `enable`
+* `wait-time`
+* `mean-wait-time`
+* `sp-status`
+* `budget-day`
+* `budget-night`
+* `seats` : string
+* `start-time`
+* `character`
