@@ -126,11 +126,31 @@ GETでアクセスする。入力パラメタなし。
   * 該当のスポットが営業中かどうかのフラグ
     * `false`の場合、該当スポットの営業が終日中止であることを表す
   * 対象：attraction
-* `wait-time` : 
-* `mean-wait-time`
-* `sp-status`
-* `budget-day`
-* `budget-night`
+* `wait-time` : int
+  * 該当スポットのリアルタイム待ち時間(分)
+  * 営業時間外や、システム調整などで一時サービスが停止している場合は `-1` が入る
+  * 対象：attractioin
+* `mean-wait-time` : int
+  * 該当スポットの平均待ち時間(分)
+    * 過去1週間の有効待ち時間(0と-1を除いた待ち時間値)の平均値
+  * 対象：attraction
+* `sp-status` : string
+  * 該当スポットのスタンバイパスのステータス
+    * スタンバイパスがそもそも発行されないアトラクションの場合は「SP情報なし」という文字列が入る
+  * 対象：attraction
+* `budget-day` : string
+  * 該当レストランの昼間予算
+  * 対象：restaurant
+* `budget-night` : string
+  * 該当レストランのディナー予算
+  * 対象：restaurant
 * `seats` : string
-* `start-time`
-* `character`
+  * 該当レストランの座席数
+    * 座席がない場所（ワゴン販売など）の場合 `None` という値が入る
+  * 対象：restaurant
+* `start-time` : string
+  * ショーの開始時間
+  * 対象：show
+* `character` : string
+  * 該当のグリーティングで会えるキャラクター
+  * 対象：greeting
