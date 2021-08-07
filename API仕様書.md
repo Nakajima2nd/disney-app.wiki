@@ -101,9 +101,24 @@ GETでアクセスする。入力パラメタなし。
 * `menu-url` : string
   * 対象レストランの公式メニューURL
   * 対象：restaurant
-* `can-reserve`
-* `area`
-* `menu-type`
+* `can-reserve` : string(`true` or `false`)
+  * 該当レストランが予約可能か否か（`true`であれば予約可）
+  * 対象：restaurant
+* `area` : string
+  * 該当スポットが存在するエリア。下記のいずれかが入る
+    * メディテレーニアンハーバー
+    * アメリカンウォーターフロント
+    * アラビアンコースト
+    * ミステリアスアイランド
+    * ロストリバーデルタ
+    * マーメイドラグーン
+    * ポートディスカバリー
+  * 対象：すべてのスポット
+  * 備考
+    * いったんこのような形式にしているが、今後この属性をキーにするなどフロントの仕様に合わせてJsonの構造を変化させる可能性あり
+* `menu-type` : array-like
+  * 該当のレストランで提供しているメニューの形式・種類
+  * 対象：restaurant
 * `speed-thrill`
 * `enable`
 * `wait-time`
