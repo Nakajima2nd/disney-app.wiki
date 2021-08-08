@@ -45,6 +45,7 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 	"walk-speed": "slow",
 	"start-spot-id": "100",
 	"goal-spot-id": "30",
+        "optimize-spot-order": "true",
 	"spots": [
 		{
 			"spot-id": 8,
