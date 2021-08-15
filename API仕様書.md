@@ -65,7 +65,40 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 }
 ```
 ## OUTPUT
-* Todo:記載する
+### 全体的な構成
+* `start-time`: "hh:mm" 形式の文字列
+* `goal-time`: "hh:mm" 形式の文字列
+* `spots` : array-like
+  * スポットの情報
+  * 巡回路の中でめぐる順番になっている
+  * 詳細な属性
+    * `spot-id` : int
+      * スポットID
+    * `spot-name` : string
+      * スポット名称
+    * `short-spot-name` : string
+      * スポットの短縮名称
+    * `lat` : string
+      * スポットの緯度（世界測地系、度）
+    * `lon` : string
+      * スポットの経度（世界測地系、度）
+    * `type` : string
+      * スポットの属性
+      * attraction, restaurant, shop, place, show, greeting のいずれか
+    * `play-time` : int
+      * 該当スポットで実際にアトラクションなどに乗っている時間(秒)
+    * `wait-time` : int
+      * 待ち時間(分)
+        * `/search` で指定された待ち時間種別(リアルタイム or 平均)による待ち時間が格納される
+* `subroutes` : array-like
+  * 個別経路の情報
+  * 巡回路の中でめぐる順番になっている
+  * 詳細な
+
+### spot
+
+
+## subroute
 
 # /spot/list
 * スポットの情報を返却する
