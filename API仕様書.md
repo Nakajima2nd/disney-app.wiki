@@ -174,19 +174,23 @@ GETでアクセスする。入力パラメタなし。
 * `enable` : string(`true` or `false`)
   * 該当のスポットが営業中かどうかのフラグ
     * `false`の場合、該当スポットの営業が終日中止であることを表す
-  * 対象：attraction
+  * 対象：attraction, restaurant, show, greeting
 * `wait-time` : int
   * 該当スポットのリアルタイム待ち時間(分)
   * 営業時間外や、システム調整などで一時サービスが停止している場合は `-1` が入る
-  * 対象：attractioin
+  * 対象：attractioin, restaurant, greeting
 * `mean-wait-time` : int
   * 該当スポットの平均待ち時間(分)
     * 過去1週間の有効待ち時間(0と-1を除いた待ち時間値)の平均値
-  * 対象：attraction
+  * 対象：attraction, restaurant, greeting
 * `sp-status` : string
   * 該当スポットのスタンバイパスのステータス
     * スタンバイパスがそもそも発行されないアトラクションの場合は「SP情報なし」という文字列が入る
   * 対象：attraction
+* `status` : attraction
+  * 該当アトラクションのステータス
+  * スクレイピング先のステータス文言を引っ張ってきているだけなので、いまいち仕様が不透明（使えたら使うというイメージでいる）
+  * 対象：attraction, restaurant, greeting
 * `budget-day` : string
   * 該当レストランの昼間予算
   * 対象：restaurant
@@ -198,8 +202,19 @@ GETでアクセスする。入力パラメタなし。
     * 座席がない場所（ワゴン販売など）の場合 `None` という値が入る
   * 対象：restaurant
 * `start-time` : string
-  * ショーの開始時間
-  * 対象：show
+  * 該当スポットの開始時刻（ショーの場合はショーの開始時刻）
+  * 対象：attraction, restaurant, show, greeting
+    * 備考：閉演中はこの値が空文字列になっている場合があるため注意
+* `end-time` : string
+  * 該当スポットの終了時刻
+  * 対象：attraction, restaurant, show, greeting
 * `character` : string
   * 該当のグリーティングで会えるキャラクター
   * 対象：greeting
+* `next-start-time` : hh:mm形式の文字列
+  * 次のショーが何時に始まるか
+  * 対象：show
+* `start-time-list`: array-like(hh:mm形式の文字列)
+  * 該当ショーの開始時刻一覧
+  * 対象：show
+    * 備考：閉演時間中は空のリストが返ってくるので注意
