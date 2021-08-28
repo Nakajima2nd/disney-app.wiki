@@ -70,6 +70,8 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
   * 出発地の出発時刻
 * `goal-time`: "hh:mm" 形式の文字列
   * 目的地の到着時刻
+* `violate-desired-arrival-time` : bool
+  * 個別経路のうち一つでも突着希望時刻を違反しているものがあれば `true`
 * `spots` : array-like
   * スポットの情報が、巡回路の中でめぐる順番にで返却される
   * 詳細な属性
@@ -111,6 +113,8 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
     * `surplus-wait-time` : int
       * 到着希望時刻よりも早くスポットに到着した場合に発生する余分な待ち時間(秒)
       * 余分な待ち時間が発生しない場合0が格納される
+    * `violate-goal-desired-arrival-time` : bool
+      * 当該個別経路の目的地の到着希望時刻を破っているかどうか
 
 # /spot/list
 * スポットの情報を返却する
