@@ -71,7 +71,9 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 * `goal-time`: "hh:mm" 形式の文字列
   * 目的地の到着時刻
 * `violate-desired-arrival-time` : bool
-  * 個別経路のうち一つでも突着希望時刻を違反しているものがあれば `true`
+  * 個別経路のうち一つでも到着希望時刻を違反しているものがあれば `true`
+* `violate-business-hours` : bool
+  * スポットのうち一つでも営業時間前に到着 or 営業時間後に出発しているものがあれば `true@
 * `spots` : array-like
   * スポットの情報が、巡回路の中でめぐる順番にで返却される
   * 詳細な属性
@@ -93,6 +95,12 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
     * `wait-time` : int
       * 待ち時間(分)
         * `/search` で指定された待ち時間種別(リアルタイム or 平均)による待ち時間が格納される
+    * `arrival-time`: hh:mm 形式の文字列
+      * 該当スポットの到着時刻
+    * `depart-time`: hh:mm 形式の文字列
+      * 該当スポットの出発時刻
+    * `violate-business-hours`: bool
+      * 該当スポットの営業時間外にスポットに発着した場合 true
 * `subroutes` : array-like
   * 個別経路の情報が、巡回路の中でめぐる順番に返却される
   * 詳細な属性
