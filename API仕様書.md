@@ -195,6 +195,10 @@ GETでアクセスする。入力パラメタなし。
   * 該当スポットの平均待ち時間(分)
     * 過去1週間の有効待ち時間(0と-1を除いた待ち時間値)の平均値
   * 対象：attraction, restaurant, greeting
+* `timespan-mean-wait-time` : dict(str -> int)
+  * 該当スポットの時間帯ごとの平均待ち時間(分)
+    * 過去1週間の有効待ち時間(0と-1を除いた待ち時間値)の平均値
+  * 対象：attraction, restaurant, greeting
 * `sp-status` : string
   * 該当スポットのスタンバイパスのステータス
     * スタンバイパスがそもそも発行されないアトラクションの場合は「SP情報なし」という文字列が入る
