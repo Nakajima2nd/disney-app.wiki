@@ -6,8 +6,6 @@
 POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 
 （任意パラメタは[]で囲んでいる。それ以外は必須パラメタ。）
-* `wait-time-mode` : "real" or "mean"
-  * リアルタイム待ち時間を使用するか、平均待ち時間を使用するかを指定する
 * `specified-time` : "hh:mm" 形式の文字列
   * 指定時刻
 * `walk-speed` : "slow" or "normal" or "fast"
