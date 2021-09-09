@@ -99,6 +99,8 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
       * 該当スポットの出発時刻
     * `violate-business-hours`: bool
       * 該当スポットの営業時間外にスポットに発着した場合 true
+    * `violate-desired-arrival-time` : bool
+      * 目的地の到着希望時刻を破っている場合 true
 * `subroutes` : array-like
   * 個別経路の情報が、巡回路の中でめぐる順番に返却される
   * 詳細な属性
@@ -119,8 +121,6 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
     * `surplus-wait-time` : int
       * 到着希望時刻よりも早くスポットに到着した場合に発生する余分な待ち時間(秒)
       * 余分な待ち時間が発生しない場合0が格納される
-    * `violate-goal-desired-arrival-time` : bool
-      * 当該個別経路の目的地の到着希望時刻を破っているかどうか
 
 # /spot/list
 * スポットの情報を返却する
