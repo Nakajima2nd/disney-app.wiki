@@ -40,7 +40,7 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 サンプルリクエスト
 ```
 {
-	"wait-time-mode": "real",
+	"start-today": "true",
 	"specified-time": "9:30",
 	"walk-speed": "slow",
 	"start-spot-id": "100",
