@@ -68,6 +68,10 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
   * 出発地の出発時刻
 * `goal-time`: "hh:mm" 形式の文字列
   * 目的地の到着時刻
+* `park-open-time` : hh:mm形式の文字列
+  * ディズニーパークの開園時刻
+* `park-close-time` : hh:mm形式の文字列
+  * ディズニーパークの閉演時刻
 * `violate-desired-arrival-time` : bool
   * 個別経路のうち一つでも到着希望時刻を違反しているものがあれば `true`
 * `violate-business-hours` : bool
