@@ -8,7 +8,7 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 （任意パラメタは[]で囲んでいる。それ以外は必須パラメタ。）
 * `specified-time` : "hh:mm" 形式の文字列
   * 指定時刻
-* `start-today` : 文字列(`true` or `false`)
+* `start-today` : "true" or "false"
   * 出発時刻が本日か否か
 * `walk-speed` : "slow" or "normal" or "fast"
   * 個別経路の移動速度を指定する
