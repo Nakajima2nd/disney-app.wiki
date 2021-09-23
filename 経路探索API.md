@@ -1,0 +1,129 @@
+# /search
+* 経路探索を実行する
+* 現在は巡回経路探索のみだが、のちのち普通の経路探索も実装する方針
+
+## INPUT
+POSTでアクセスする。入力Jsonの仕様を下記に記載する。
+
+（任意パラメタは[]で囲んでいる。それ以外は必須パラメタ。）
+* `specified-time` : "hh:mm" 形式の文字列
+  * 指定時刻
+* `start-today` : "true" or "false"
+  * 出発時刻が本日か否か
+* `walk-speed` : "slow" or "normal" or "fast"
+  * 個別経路の移動速度を指定する
+* `start-spot-id` : int
+  * スタートスポットIDを指定する
+    * 将来的には緯度経度を指定して現在地からの探索もやりたいが、いったんスポットIDのみの指定にする
+* `goal-spot-id` : int
+  * ゴールスポットIDを指定する
+* `optimize-spot-order` : "true" or "false"
+  * スポットの訪問順序を最適化するか否かを指定する
+    * `false` の場合、指定された順番でスポットを訪問する経路が返却される
+* `spots` : list(object)
+  * 経由するスポットの情報
+  * 最低1つ以上指定しないとエラー
+  * listの各オブジェクトの仕様は下記の通り
+    * `spot-id` : int
+      * スポットID
+    * [`desired-arrival-time`] : "hh:mm" 形式の文字列
+      * 到着時刻指定
+      * スポットがattraction, greeting, restaurant, place の場合に指定可能
+    * [`stay-time`] : int(分)
+      * 滞在時間
+      * スポットがrestaurant, shopの場合に指定可能
+    * [`specified-wait-time`] : int(分)
+      * 指定待ち時間
+      * スポットがshowの場合に指定可能
+      * ショーが開始する何分前に到着するかを指定する
+
+サンプルリクエスト
+```
+{
+	"start-today": "true",
+	"specified-time": "9:30",
+	"walk-speed": "slow",
+	"start-spot-id": "100",
+	"goal-spot-id": "30",
+        "optimize-spot-order": "true",
+	"spots": [
+		{
+			"spot-id": 8,
+			"desired-arrival-time": "11:00"
+		},
+		{
+			"spot-id": 13
+		},
+		{
+			"spot-id": 0
+		},
+		{
+			"spot-id": 60,
+			"stay-time": 300
+		}
+	]
+}
+```
+## OUTPUT
+下記に記載しているのはすべて必須で返却される属性。
+* `start-time`: "hh:mm" 形式の文字列
+  * 出発地の出発時刻
+* `goal-time`: "hh:mm" 形式の文字列
+  * 目的地の到着時刻
+* `park-open-time` : hh:mm形式の文字列
+  * ディズニーパークの開園時刻
+* `park-close-time` : hh:mm形式の文字列
+  * ディズニーパークの閉演時刻
+* `violate-desired-arrival-time` : bool
+  * 個別経路のうち一つでも到着希望時刻を違反しているものがあれば `true`
+* `violate-business-hours` : bool
+  * スポットのうち一つでも営業時間前に到着 or 営業時間後に出発しているものがあれば `true@
+* `spots` : array-like
+  * スポットの情報が、巡回路の中でめぐる順番で返却される
+  * 詳細な属性
+    * `spot-id` : int
+      * スポットID
+    * `spot-name` : string
+      * スポット名称
+    * `short-spot-name` : string
+      * スポットの短縮名称
+    * `lat` : string
+      * スポットの緯度（世界測地系、度）
+    * `lon` : string
+      * スポットの経度（世界測地系、度）
+    * `type` : string
+      * スポットの属性
+      * attraction, restaurant, shop, place, show, greeting のいずれか
+    * `play-time` : int
+      * 該当スポットで実際にアトラクションなどに乗っている時間(秒)
+    * `wait-time` : int
+      * 待ち時間(分)
+        * `/search` で指定された待ち時間種別(リアルタイム or 平均)による待ち時間が格納される
+    * `arrival-time`: hh:mm 形式の文字列
+      * 該当スポットの到着時刻
+    * `depart-time`: hh:mm 形式の文字列
+      * 該当スポットの出発時刻
+    * `violate-business-hours`: bool
+      * 該当スポットの営業時間外にスポットに発着した場合 true
+    * `violate-desired-arrival-time` : bool
+      * 目的地の到着希望時刻を破っている場合 true
+* `subroutes` : array-like
+  * 個別経路の情報が、巡回路の中でめぐる順番に返却される
+  * 詳細な属性
+    * `start-spot-id` : int
+      * 個別経路のスタートのスポットID
+    * `goal-spot-id` : int
+      * 個別経路のゴールのスポットID
+    * `start-time` : "hh:mm" 形式の文字列
+      * 個別経路をスタートする時刻
+    * `goal-time` : "hh:mm" 形式の文字列
+      * 個別経路のゴール時刻
+    * `distance` : int
+      * 個別経路の距離(m)
+    * `transit-time` : int
+      * 個別経路の移動時間(秒)
+    * `coords` : array-like
+      * 個別経路の形状点列(lat, lon形式)
+    * `surplus-wait-time` : int
+      * 到着希望時刻よりも早くスポットに到着した場合に発生する余分な待ち時間(秒)
+      * 余分な待ち時間が発生しない場合0が格納される
