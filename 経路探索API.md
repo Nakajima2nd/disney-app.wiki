@@ -1,9 +1,10 @@
 # /search
 * 経路探索を実行する
 * 現在は巡回経路探索のみだが、のちのち普通の経路探索も実装する方針
+* GETまたはPOSTでアクセスする
 
-## INPUT
-POSTでアクセスする。入力Jsonの仕様を下記に記載する。
+## INPUT(POST)
+入力Jsonの仕様を下記に記載する。
 
 （任意パラメタは[]で囲んでいる。それ以外は必須パラメタ。）
 * `specified-time` : "hh:mm" 形式の文字列
@@ -64,6 +65,56 @@ POSTでアクセスする。入力Jsonの仕様を下記に記載する。
 	]
 }
 ```
+
+## INPUT(GET)
+* リクエストパラメタの仕様を下記に記載する
+* なお、GETのリクエストパラメタはバックエンドの内部でPOSTのJsonに変換される
+  * そのため、POSTでエラーになるリクエストはGETでもエラーになる。
+    * 例：show以外のスポットに `specified-wait-time` を指定するなど
+（任意パラメタは[]で囲んでいる。それ以外は必須パラメタ。）
+* start-spot-id : int 
+  * スタート地点のスポットID
+* goal-spot-id : int
+  * ゴール地点のスポットID
+* specified-time : hh:mm 形式の文字列
+  * 出発時刻
+* spot-ids : スポットID_スポットID_スポットID... の形式の文字列
+  * 例：1_4_5_6
+  * 並び替え対象となるスポットのID
+* [walk-speed] : fast/normal/show の文字列
+  * 歩く速さ
+  * 指定されなかった場合は `normal` が設定される
+* [optimize-spot-order] : true/false の文字列
+  * スポットの並び順を最適化するか否か
+  * 指定されなかった場合は `true` が設定される
+* [start-today] : true/false の文字列
+  * 出発時刻が本日か否か
+  * 指定されなかった場合は `true` が設定される
+* [desired-arrival-times] : hh:mm_hh:mm_hh:mm... の形式の文字列
+  * スポットの到着希望時刻
+  * hh:mmは空でもよい
+    * 例：__12:00_ （スポットが4地点あり、3番目の地点に12:00の時刻指定）
+  * 指定されなかった場合は到着希望時刻が設定されない
+* [stay-times] : int_int_int... の形式の文字列
+  * スポットの滞在時間
+  * int は空でもよい
+    * 例: 60___60 （スポットが4地点あり、1番目と4番目の地点に60分の滞在時間指定）
+  * 指定されなかった場合は滞在時間が設定されない
+* [specified-wait-times] : int_int_int... の形式の文字列
+  * 指定待ち時間
+  * int は空でもよい
+    * 例：_60__ （スポットが4地点あり、2番目の地点に60分の指定待ち時間）
+  * 指定されなかった場合は指定待ち時間が設定されない
+
+サンプルリクエスト
+```
+# 下記リクエストは、POSTのサンプルリクエストと等価
+?specified-time=9:30&start-spot-id=100&goal-spot-id=30&start-today=true&optimize-spot-order=true&walk-speed=normal&spot-ids=8_13_0_60&desired-arrival-times=11:00___&stay-times=___300&specified-wait-times=___
+
+# デフォルト値を利用すると下記のようになる
+?specified-time=9:30&start-spot-id=100&goal-spot-id=30&spot-ids=8_13_0_60&desired-arrival-times=11:00___&stay-times=___300
+```
+
 ## OUTPUT
 下記に記載しているのはすべて必須で返却される属性。
 * `start-time`: "hh:mm" 形式の文字列
