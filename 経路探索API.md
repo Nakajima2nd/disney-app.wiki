@@ -148,11 +148,13 @@
     * `wait-time` : int
       * 待ち時間(分)
         * `/search` で指定された待ち時間種別(リアルタイム or 平均)による待ち時間が格納される
+    * `stay-time` : int
+        * 滞在時間(分)
     * `arrival-time`: hh:mm 形式の文字列
       * 該当スポットの到着時刻
     * `depart-time`: hh:mm 形式の文字列
       * 該当スポットの出発時刻
-    * `specified-wait-time` : int
+    * `specified-wait-time-result` : int
       * ユーザ指定の待ち時間(分)
         * ユーザが指定した時間を確保できなかった場合は、ありのままの数値が入る
         * 例：ユーザが場所取りに60分を指定していたとしても、経路がショーの開始時刻30分前に到着するものである場合、specified-wait-timeには30が入る。
