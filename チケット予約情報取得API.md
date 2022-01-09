@@ -18,6 +18,6 @@
   * `day-str`: 曜日
   * `chance-of-rain` : 降水確率（％）
   * `weather-str`: 天気を表す文字列。（例：`晴`）
-  * `high-temperature` : 最高気温
-  * `low-temperature` : 最低気温
+  * `high-temp` : 最高気温
+  * `low-temp` : 最低気温
   * `wind-speed` : 風速
