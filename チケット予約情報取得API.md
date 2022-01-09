@@ -14,7 +14,10 @@
   * `sea` : TDSの予約状況
   * `land` : TDLの予約状況
 * weather : 
-  * `chance_of_rain` : 降水確率（％）
+  * `date-str`: 日付
+  * `day-str`: 曜日
+  * `chance-of-rain` : 降水確率（％）
+  * `weather-str`: 天気を表す文字列。（例：`晴`）
   * `high-temperature` : 最高気温
   * `low-temperature` : 最低気温
   * `wind-speed` : 風速
